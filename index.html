@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="ABC Computer & Electronics — your trusted IT partner since 1991. Computer sales and repair, printer support, networking, AMC, CCTV, software and complete IT solutions in Borivali West, Mumbai.">
+  <title>ABC Computer & Electronics | Your Trusted IT Partner Since 1991</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.468.0/lucide.min.css">
+  <style>
+    :root{--black:#080808;--charcoal:#151515;--panel:#101010;--gold:#D6B779;--silver:#C5C5C5;--white:#fff;--muted:#a6a6a6;--line:rgba(214,183,121,.19);--radius:22px;--max:1180px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.65;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 78% 8%,rgba(214,183,121,.075),transparent 28%),radial-gradient(circle at 8% 42%,rgba(255,255,255,.025),transparent 30%)}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+    img{display:block;max-width:100%}.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:27px;height:1px;background:var(--gold)}
+    h1,h2,h3,.brand-name{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.035em}
+    h2{font-size:clamp(2.1rem,4vw,3.5rem);font-weight:600;margin:16px 0}
+    .section-intro{max-width:650px;color:var(--muted);font-size:.98rem}
+    .section-head{margin-bottom:42px}.section-head.center{text-align:center}.section-head.center .section-intro{margin:0 auto}.section-head.center .eyebrow{justify-content:center}
+    .gold{color:var(--gold)}.muted{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:.86rem;border:1px solid transparent;transition:.25s ease;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,#e6cf9e,#bd9957);color:#17130c;box-shadow:0 8px 30px rgba(214,183,121,.13)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 13px 36px rgba(214,183,121,.24)}
+    .btn-outline{border-color:rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.025)}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+    .topbar{height:34px;background:#0d0d0d;border-bottom:1px solid rgba(255,255,255,.06);font-size:.72rem;color:#aaa}
+    .topbar .container{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .topbar span{display:flex;align-items:center;gap:8px}.topbar b{color:var(--gold);font-weight:600}
+    .navbar{position:fixed;z-index:1000;top:0;left:0;right:0;transition:.3s;background:rgba(8,8,8,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .navbar.scrolled{background:rgba(8,8,8,.94);box-shadow:0 12px 35px rgba(0,0,0,.28)}
+    .nav-inner{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:210px}
+    .brand-mark{width:43px;height:43px;border:1px solid rgba(214,183,121,.7);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-family:Outfit;font-size:1.05rem;font-weight:800;letter-spacing:-.08em;box-shadow:inset 0 0 18px rgba(214,183,121,.08)}
+    .brand-name{font-size:1rem;font-weight:700;letter-spacing:.02em}.brand-tag{display:block;color:#999;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;margin-top:2px}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#d2d2d2;font-size:.78rem;font-weight:600}
+    .nav-links a{transition:.2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+    .nav-actions{display:flex;align-items:center;gap:12px}.nav-actions .btn{padding:11px 17px;font-size:.77rem}
+    .menu-toggle{display:none;width:42px;height:42px;border:1px solid #333;background:#111;color:#fff;border-radius:12px;font-size:1.2rem}
+    .hero{min-height:760px;padding:170px 0 100px;position:relative;display:flex;align-items:center;isolation:isolate}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.94) 35%,rgba(8,8,8,.35) 100%),url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero:after{content:"";position:absolute;z-index:-1;width:600px;height:600px;right:2%;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(214,183,121,.14),transparent 68%);filter:blur(12px)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
+    .hero h1{font-size:clamp(3.25rem,6.3vw,6.1rem);font-weight:600;max-width:720px;margin:24px 0 22px}
+    .hero h1 span{color:var(--gold)}
+    .hero-copy{font-size:1.03rem;color:#c1c1c1;max-width:570px;line-height:1.8}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+    .hero-meta{display:flex;align-items:center;gap:22px;margin-top:44px;color:#aaa;font-size:.76rem}
+    .hero-meta strong{display:block;color:#fff;font:600 1.2rem Outfit}.hero-meta .divider{height:34px;width:1px;background:#444}
+    .hero-visual{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center}
+    .hero-visual img{width:100%;max-width:590px;aspect-ratio:1.16;object-fit:cover;border-radius:30px;border:1px solid rgba(214,183,121,.3);box-shadow:0 35px 90px rgba(0,0,0,.6);mask-image:linear-gradient(black 78%,transparent)}
+    .floating-note{position:absolute;bottom:35px;left:-22px;padding:16px 19px;background:rgba(18,18,18,.82);border:1px solid var(--line);backdrop-filter:blur(15px);border-radius:16px;box-shadow:0 15px 45px #0008}
+    .floating-note small{display:block;color:#aaa;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}.floating-note b{font:600 1.12rem Outfit;color:var(--gold)}
+    .trust-strip{border-top:1px solid #242424;border-bottom:1px solid #242424;background:#0c0c0c}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .trust-item{padding:28px 24px;border-right:1px solid #242424;display:flex;gap:14px;align-items:center}.trust-item:last-child{border:0}
+    .trust-icon{color:var(--gold);font-size:1.45rem}.trust-item strong{display:block;font:600 1rem Outfit}.trust-item small{color:#888;font-size:.72rem}
+    section{padding:110px 0}
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .service-card{position:relative;min-height:225px;padding:25px 22px;background:linear-gradient(145deg,#171717,#0d0d0d);border:1px solid #262626;border-radius:18px;transition:.3s;overflow:hidden}
+    .service-card:after{content:"";position:absolute;width:140px;height:140px;right:-70px;bottom:-80px;border-radius:50%;background:rgba(214,183,121,.08);transition:.3s}
+    .service-card:hover{transform:translateY(-7px);border-color:rgba(214,183,121,.55);box-shadow:0 20px 45px #0007}
+    .service-card:hover:after{transform:scale(1.7)}
+    .service-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;color:var(--gold);font-size:1.2rem;margin-bottom:24px;background:rgba(214,183,121,.05)}
+    .service-card h3{font-size:1.06rem;font-weight:600;margin-bottom:10px;letter-spacing:-.015em}
+    .service-card p{font-size:.78rem;color:#999;line-height:1.65}
+    .learn{display:inline-flex;align-items:center;gap:8px;margin-top:17px;color:var(--gold);font-size:.73rem;font-weight:700}
+    .products{background:linear-gradient(180deg,#0c0c0c,#101010 50%,#0b0b0b);border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .product-card{border-radius:20px;overflow:hidden;background:#151515;border:1px solid #292929;transition:.3s}
+    .product-card:hover{transform:translateY(-6px);border-color:rgba(214,183,121,.5)}
+    .product-image{height:190px;overflow:hidden;background:#202020}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:.6s;filter:saturate(.78)}
+    .product-card:hover img{transform:scale(1.06);filter:saturate(1)}
+    .product-info{padding:19px}.product-info h3{font-size:1.08rem;margin-bottom:7px}.product-info p{color:#999;font-size:.77rem;min-height:42px}
+    .product-info a{display:inline-flex;margin-top:16px;color:var(--gold);font-size:.75rem;font-weight:700}
+    .amc-wrap{padding:0}
+    .amc-panel{position:relative;overflow:hidden;border:1px solid rgba(214,183,121,.35);border-radius:30px;background:linear-gradient(110deg,#1b1812,#101010 60%,#1b1710);padding:58px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
+    .amc-panel:after{content:"";position:absolute;right:-100px;top:-180px;width:480px;height:480px;border-radius:50%;border:1px solid rgba(214,183,121,.18);box-shadow:0 0 0 35px rgba(214,183,121,.025),0 0 0 75px rgba(214,183,121,.02)}
+    .amc-panel h2{font-size:clamp(2.2rem,4vw,3.8rem)}.amc-panel p{color:#b4b0a7;max-width:520px}
+    .amc-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:26px 0 30px;position:relative;z-index:1}
+    .amc-list span{display:flex;align-items:center;gap:9px;color:#ddd;font-size:.8rem}.amc-list i{color:var(--gold);font-style:normal}
+    .price-card{position:relative;z-index:1;padding:34px;border-radius:22px;background:rgba(8,8,8,.62);border:1px solid rgba(214,183,121,.27);backdrop-filter:blur(12px);max-width:350px;margin-left:auto;width:100%}
+    .price-card small{color:#aaa;text-transform:uppercase;letter-spacing:.15em;font-size:.68rem}.price{font:600 3rem Outfit;color:var(--gold);margin:8px 0}.price em{font:400 .85rem Inter;color:#aaa;font-style:normal}
+    .price-card p{font-size:.76rem;color:#999;margin-bottom:22px}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .why-image{position:relative}.why-image img{width:100%;height:540px;object-fit:cover;border-radius:26px;border:1px solid #333;filter:brightness(.82)}
+    .experience-chip{position:absolute;right:-22px;bottom:28px;background:#17140e;border:1px solid var(--line);padding:22px 25px;border-radius:18px;box-shadow:0 15px 40px #0008}
+    .experience-chip strong{font:600 2rem Outfit;color:var(--gold);display:block}.experience-chip span{font-size:.7rem;color:#aaa}
+    .why-points{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+    .why-point{display:flex;gap:12px}.check{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--gold)}
+    .why-point strong{font:600 .95rem Outfit;display:block;margin-bottom:4px}.why-point small{font-size:.73rem;color:#929292;line-height:1.55;display:block}
+    .about{background:#0d0d0d;border-top:1px solid #202020;border-bottom:1px solid #202020}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+    .about-stamp{min-height:340px;border:1px solid var(--line);border-radius:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(214,183,121,.12),transparent 65%),#111}
+    .about-stamp .brand-mark{width:92px;height:92px;border-radius:25px;font-size:2rem;margin-bottom:20px}.about-stamp b{font:600 1.25rem Outfit;letter-spacing:.06em}.about-stamp span{font-size:.68rem;color:var(--gold);letter-spacing:.2em;margin-top:8px}
+    .about-copy p{color:#aaa;margin:15px 0;font-size:.91rem}.about-note{border-left:2px solid var(--gold);padding:5px 0 5px 19px;color:#ddd!important}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px}
+    .contact-details{display:grid;gap:17px;margin-top:30px}
+    .contact-row{display:flex;gap:15px;align-items:flex-start;padding:17px;background:#111;border:1px solid #252525;border-radius:16px}
+    .contact-row .service-icon{margin:0;flex:none}.contact-row strong{font:600 .9rem Outfit;display:block}.contact-row small{color:#999;font-size:.77rem;display:block;margin-top:4px}
+    .contact-form{padding:32px;background:linear-gradient(145deg,#171717,#101010);border:1px solid #292929;border-radius:23px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+    .field label{font-size:.72rem;color:#c7c7c7;font-weight:600}.field input,.field select,.field textarea{width:100%;background:#0b0b0b;border:1px solid #333;border-radius:11px;padding:13px 14px;color:#fff;outline:none;font-size:.82rem;transition:.2s}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:115px;resize:vertical}.field select option{background:#111}
+    .form-note{font-size:.68rem;color:#888;margin-top:13px;line-height:1.5}.form-status{font-size:.78rem;color:var(--gold);margin-top:12px;min-height:20px}
+    .map-frame{margin-top:22px;border:1px solid #292929;border-radius:18px;overflow:hidden;filter:grayscale(1) invert(.9) contrast(.85);height:190px}
+    .map-frame iframe{width:100%;height:100%;border:0}
+    footer{background:#070707;border-top:1px solid #222;padding:65px 0 25px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr .8fr .9fr 1fr;gap:35px;padding-bottom:45px}
+    .footer-brand p{max-width:280px;color:#888;font-size:.78rem;margin:18px 0}
+    .footer-col h4{font:600 .95rem Outfit;margin-bottom:18px}.footer-col a,.footer-col p{display:block;color:#929292;font-size:.76rem;margin:10px 0;transition:.2s}.footer-col a:hover{color:var(--gold)}
+    .socials{display:flex;gap:9px;margin-top:20px}.socials a{width:35px;height:35px;border:1px solid #333;border-radius:50%;display:grid;place-items:center;color:#bbb}
+    .footer-bottom{border-top:1px solid #222;padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:.69rem}
+    .back-top{position:fixed;right:22px;bottom:22px;width:45px;height:45px;border-radius:50%;background:var(--gold);color:#15110a;border:0;display:grid;place-items:center;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:800}
+    .back-top.show{opacity:1;visibility:visible;transform:none}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    .notice{font-size:.68rem;color:#777;margin-top:12px}
+    @media(max-width:1050px){.nav-links{gap:14px}.brand{min-width:180px}.services-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{gap:20px}}
+    @media(max-width:820px){.topbar{display:none}.navbar{top:0}.nav-inner{height:72px}.menu-toggle{display:grid;place-items:center}.nav-actions>.btn{display:none}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 25px 25px;background:rgba(8,8,8,.98);border-bottom:1px solid #333;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid #222}.hero{padding:130px 0 75px;min-height:auto}.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:300px}.hero-visual img{max-width:650px;aspect-ratio:1.5}.floating-note{left:8px;bottom:12px}.trust-grid{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid #242424}.why-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}.why-image img{height:420px}.experience-chip{right:12px}.about-grid{gap:35px}.about-stamp{min-height:260px}.amc-panel{grid-template-columns:1fr;padding:40px}.price-card{margin:0;max-width:none}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.container{width:min(100% - 30px,var(--max))}.brand{min-width:0}.brand-name{font-size:.9rem}.brand-tag{font-size:.52rem}.brand-mark{width:39px;height:39px}.hero h1{font-size:3.15rem}.hero-copy{font-size:.91rem}.hero-meta{gap:13px;flex-wrap:wrap}.hero-meta .divider{display:none}.hero-visual{min-height:235px}.hero-visual img{aspect-ratio:1.2}.trust-item{padding:20px 13px;gap:10px}.trust-item strong{font-size:.87rem}.trust-item small{font-size:.65rem}.trust-icon{font-size:1.15rem}section{padding:78px 0}.section-head{margin-bottom:30px}.services-grid{grid-template-columns:1fr 1fr;gap:10px}.service-card{padding:18px 15px;min-height:220px}.service-card h3{font-size:.91rem}.service-card p{font-size:.7rem}.service-icon{width:40px;height:40px;margin-bottom:18px}.learn{font-size:.67rem}.product-grid{gap:11px}.product-image{height:135px}.product-info{padding:14px}.product-info h3{font-size:.92rem}.product-info p{font-size:.69rem}.amc-panel{padding:28px 21px;border-radius:22px}.amc-list{grid-template-columns:1fr;gap:10px}.price{font-size:2.5rem}.why-points{grid-template-columns:1fr;gap:16px}.why-image img{height:330px}.about-stamp{min-height:220px}.contact-form{padding:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr;gap:28px 20px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column}.hero-buttons .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  
+/* FINAL LIGHT THEME OVERRIDES */
+:root{--black:#f7f9fc;--charcoal:#ffffff;--panel:#ffffff;--gold:#e7bd55;--silver:#5b6472;--white:#142b4f;--muted:#64748b;--line:rgba(20,43,79,.13)}
+body{background:#f7f9fc;color:#142b4f} body:before{background:radial-gradient(circle at 80% 5%,rgba(231,189,85,.12),transparent 28%),radial-gradient(circle at 5% 40%,rgba(31,91,155,.05),transparent 30%)}
+.topbar{background:#12345b;color:#e8eef7;border:0}.topbar b{color:#f2ce72}
+.navbar,.navbar.scrolled{background:rgba(255,255,255,.94);border-bottom:1px solid #e4eaf2;box-shadow:0 8px 28px rgba(20,43,79,.07)}
+.brand-mark{display:none}.brand-logo{width:190px;height:auto;max-height:62px;object-fit:contain}
+.brand-name{color:#12345b}.brand-tag{color:#65758c}.nav-links{color:#294463}.nav-links a:hover,.nav-links a.active{color:#bd8b22}
+.menu-toggle{border-color:#dce4ef;background:#fff;color:#12345b}
+.hero{background:#f2f6fb}.hero:before{background:linear-gradient(90deg,rgba(246,249,253,.98) 0%,rgba(246,249,253,.88) 45%,rgba(246,249,253,.18) 100%),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero h1,.hero-meta strong{color:#12345b}.hero-copy,.hero-meta{color:#52647c}.hero-visual img{border-color:#d8e1ec;box-shadow:0 24px 60px rgba(20,43,79,.18);mask-image:none}.floating-note{background:rgba(255,255,255,.94);box-shadow:0 12px 35px rgba(20,43,79,.14)}.floating-note small{color:#66758a}.floating-note b{color:#9a6b0b}
+.eyebrow{color:#9b741e}.eyebrow:before{background:#d5a83d}.gold{color:#b48624}.btn-primary{background:linear-gradient(135deg,#f3d982,#d9ad45);color:#142b4f;box-shadow:0 8px 24px rgba(189,139,34,.18)}.btn-outline{border-color:#b8c7d9;color:#17395f;background:#fff}.btn-outline:hover{border-color:#c89b37;color:#8a6415}
+.trust-strip{background:#fff;border-color:#e2e9f1}.trust-item{border-color:#e5ebf2}.trust-item strong{color:#17395f}.trust-item small{color:#718096}.trust-icon{color:#bd8b22}
+.service-card,.product-card{background:#fff;border-color:#e1e8f0;box-shadow:0 8px 26px rgba(22,48,82,.045)}.service-card:after{background:rgba(231,189,85,.12)}.service-card:hover,.product-card:hover{border-color:#d7b45f;box-shadow:0 18px 38px rgba(22,48,82,.12)}.service-icon{background:#f8f5e9;color:#a77b1e;border-color:#eadcb7}.service-card h3,.product-info h3{color:#17395f}.service-card p,.product-info p{color:#68788e}.learn,.product-info a{color:#a47719}
+.products{background:#edf3f9;border-color:#e1e8f0}.product-image{background:#e5edf5}.product-image img{filter:none}.amc-panel{background:linear-gradient(115deg,#fffdf5,#f3f7fc);border-color:#e4d5a8;box-shadow:0 18px 45px rgba(20,43,79,.07)}.amc-panel h2{color:#17395f}.amc-panel p{color:#5c6e83}.amc-list span{color:#344b68}.amc-list i{color:#a77b1e}.price-card{background:#fff;border:1px solid #e4eaf2;color:#17395f;box-shadow:0 12px 35px rgba(20,43,79,.08)}.price-card p,.price-card small{color:#68788e}
+.why-image img{box-shadow:0 20px 50px rgba(20,43,79,.15)}.experience-chip{background:#fff;color:#17395f;box-shadow:0 10px 30px #17395f22}.experience-chip span{color:#65758c}.why-point strong{color:#17395f}.why-point small{color:#68788e}.about{background:#edf3f9}.about-stamp{background:linear-gradient(145deg,#fff,#f3f7fc);border:1px solid #dce5ef;color:#17395f}.about-stamp .brand-mark{display:none}.about-copy p{color:#61738a}.about-note{color:#9a741f!important}
+.contact-row strong{color:#17395f}.contact-row small{color:#65758c}.contact-form{background:#fff;border:1px solid #e0e8f1;box-shadow:0 16px 40px rgba(20,43,79,.07)}.field label{color:#294463}.field input,.field select,.field textarea{background:#f8fafc;border:1px solid #dce5ef;color:#17395f}.form-note,.form-status{color:#68788e}.map-frame{border:1px solid #dce5ef}
+footer{background:#12345b;color:#e9f0f8}footer .brand-name{color:#fff}footer .brand-tag,footer p,footer .footer-col a{color:#c1d0e2}.footer-bottom{border-color:#345274;color:#b7c8dc}
+.brand-logo{display:block}.reviews-section{background:#fff}.review-card{background:#f7f9fc;border:1px solid #e2e9f1;border-radius:18px;padding:24px}.review-stars{color:#d29c22;letter-spacing:3px}.review-card p{color:#53667f;margin:12px 0}.review-card strong{color:#17395f}.repair-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.repair-gallery img{width:100%;height:210px;object-fit:cover;border-radius:18px;border:1px solid #dce5ef;box-shadow:0 10px 25px rgba(20,43,79,.08)}
+.brand-marquee{overflow:hidden;white-space:nowrap;background:#fff;border-block:1px solid #e4eaf2;padding:18px 0;color:#36516f;font-weight:800;letter-spacing:.12em}.brand-marquee span{display:inline-block;padding-left:100%;animation:brandScroll 28s linear infinite}.brand-marquee b{margin:0 34px;color:#a77b1e}@keyframes brandScroll{to{transform:translateX(-100%)}}
+.quick-contact{position:fixed;right:20px;bottom:22px;z-index:1200;background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:14px;box-shadow:0 15px 45px rgba(20,43,79,.18);display:flex;flex-direction:column;gap:8px;width:190px}.quick-contact strong{font:700 .9rem Outfit;color:#17395f}.quick-contact a{border-radius:10px;padding:9px 12px;text-align:center;font-size:.78rem;font-weight:700;background:#edf3f9;color:#17395f}.quick-contact a.whatsapp{background:#e6f7ed;color:#14783b}.chat-launch{position:fixed;right:22px;bottom:220px;z-index:1201;border:0;border-radius:999px;background:#12345b;color:#fff;padding:13px 17px;font-weight:700;box-shadow:0 10px 28px #12345b33;cursor:pointer}.chat-panel{display:none;position:fixed;right:22px;bottom:275px;width:min(340px,calc(100vw - 36px));z-index:1202;background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 18px 50px #12345b33;overflow:hidden}.chat-panel.open{display:block}.chat-head{background:#12345b;color:#fff;padding:14px 16px;font-weight:700}.chat-body{padding:15px;color:#425873;font-size:.85rem}.chat-body button{display:block;width:100%;text-align:left;padding:10px;margin-top:8px;border:1px solid #e0e8f1;border-radius:10px;background:#f7f9fc;color:#17395f;cursor:pointer}.chat-foot{padding:12px 15px;border-top:1px solid #e5ebf2;display:flex;gap:8px}.chat-foot a{flex:1;text-align:center;background:#e6f7ed;color:#14783b;padding:9px;border-radius:9px;font-size:.8rem;font-weight:700}
+@media(max-width:820px){.repair-gallery{grid-template-columns:1fr 1fr}.quick-contact{right:10px;bottom:10px;width:155px}.chat-launch{right:10px;bottom:200px}.chat-panel{right:10px;bottom:250px}}
+@media(max-width:560px){.brand-logo{width:150px}.repair-gallery{grid-template-columns:1fr}.repair-gallery img{height:190px}.quick-contact{width:142px;padding:10px}.quick-contact strong{font-size:.78rem}.quick-contact a{padding:8px;font-size:.7rem}}
+
+
+    .contact-details{gap:13px}
+    .contact-row{display:flex;text-decoration:none;align-items:flex-start;transition:transform .22s,border-color .22s,background .22s}
+    .contact-row:hover{transform:translateY(-3px);border-color:var(--gold);background:#191919}
+    .contact-row small{line-height:1.65}
+    .contact-grid{align-items:stretch}
+    .product-inquire{border:0;cursor:pointer;font:600 .78rem Inter,sans-serif;padding:10px 15px;margin-top:12px}
+    .inquiry-modal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
+    .inquiry-modal.open{display:flex}
+    .inquiry-dialog{width:min(440px,100%);background:#fff;color:#172b4d;border-radius:24px;padding:28px;box-shadow:0 25px 90px rgba(0,0,0,.3);position:relative;animation:inquiryIn .2s ease-out}
+    .inquiry-dialog h3{font:700 1.45rem Outfit,sans-serif;margin:0 30px 8px 0}
+    .inquiry-dialog p{color:#63748b;font-size:.86rem;margin-bottom:20px}
+    .inquiry-dialog .inquiry-option{display:flex;align-items:center;gap:13px;width:100%;padding:15px 16px;margin-top:10px;border:1px solid #e1e7ef;border-radius:14px;background:#f8fafc;color:#18385f;text-decoration:none;font-weight:650;cursor:pointer;transition:.2s}
+    .inquiry-dialog .inquiry-option:hover{border-color:#d6b779;background:#fffaf0;transform:translateY(-1px)}
+    .inquiry-option span{font-size:1.2rem;width:26px;text-align:center}
+    .inquiry-close{position:absolute;right:17px;top:15px;border:0;background:#eef2f7;border-radius:50%;width:34px;height:34px;font-size:1.25rem;cursor:pointer;color:#234}
+    .inquiry-product{font-weight:700;color:#a77a1b}
+    @keyframes inquiryIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+    @media(max-width:760px){.contact-grid{grid-template-columns:1fr}.contact-form{padding:23px}.inquiry-dialog{padding:24px}}
+
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>✦ <b>Your Trusted IT Partner Since 1991</b></span><span>Serving businesses & individuals · Borivali West, Mumbai</span></div></div>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="ABC Computer and Electronics home"><img class="brand-logo" src="abc-logo.jpeg" alt="ABC Computer & Electronics logo"><span><span class="brand-name">ABC COMPUTER</span><span class="brand-tag">& ELECTRONICS · SINCE 1991</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#products">Products</a><a href="#amc">AMC Plans</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions"><a class="btn btn-primary" href="#contact">Get a Quote <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Technology, handled with trust</span>
+          <h1>YOUR TRUSTED<br>IT PARTNER <span>SINCE 1991.</span></h1>
+          <p class="hero-copy">Complete IT solutions for businesses and individuals. From computers and networking to software, security and technical support — we keep your technology running.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#services">Explore Our Services <span>↗</span></a><a class="btn btn-outline" href="tel:9082919963">Call Us <span>↗</span></a><a class="btn btn-outline" href="https://wa.me/919082919963?text=Hello%20ABC%20Computer%20%26%20Electronics%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener">WhatsApp <span>↗</span></a></div>
+          <div class="hero-meta"><div><strong>35+ Years</strong><span>of experience</span></div><span class="divider"></span><div><strong>End-to-End</strong><span>IT solutions</span></div><span class="divider"></span><div><strong>Mumbai</strong><span>Based support</span></div></div>
+        </div>
+        <div class="hero-visual reveal">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=85" alt="Modern computer and technology workspace">
+          <div class="floating-note"><small>Technology support you can trust</small><b>Since 1991. Built on reliability.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="container trust-grid">
+      <div class="trust-item"><span class="trust-icon">✧</span><div><strong>Established in 1991</strong><small>A legacy built on trust</small></div></div>
+      <div class="trust-item"><span class="trust-icon">◈</span><div><strong>35+ Years Experience</strong><small>Decades of IT expertise</small></div></div>
+      <div class="trust-item"><span class="trust-icon">⌘</span><div><strong>Complete IT Solutions</strong><small>Hardware, software & support</small></div></div>
+      <div class="trust-item"><span class="trust-icon">◎</span><div><strong>Business & Individual</strong><small>Solutions for every setup</small></div></div>
+    </div></div>
+
+    <section id="services"><div class="container">
+      <div class="section-head reveal"><span class="eyebrow">What we do</span><h2>Technology solutions.<br><span class="gold">All under one roof.</span></h2><p class="section-intro">From a single computer repair to complete business IT infrastructure, get practical support across the technology your work depends on.</p></div>
+      <div class="repair-gallery reveal" aria-label="Computer and laptop repair service photographs">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Technician working on computer hardware diagnostics">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=85" alt="Laptop hardware and repair workbench">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85" alt="Electronics technician inspecting equipment">
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal"><div class="service-icon">▣</div><h3>Computer & Laptop Sales</h3><p>Find the right computing setup for home, office and business requirements.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">⚙</div><h3>Computer & Laptop Repair</h3><p>Hardware troubleshooting, diagnosis, repairs and performance support.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">▤</div><h3>Printer Sales & Repair</h3><p>Printer solutions, maintenance and technical assistance for everyday printing.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">◷</div><h3>Annual Maintenance (AMC)</h3><p>Planned maintenance and ongoing IT assistance to help reduce downtime.</p><a class="learn" href="#amc">Explore AMC ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">⌘</div><h3>Networking & Infrastructure</h3><p>Network setup, connectivity, infrastructure and administration support.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">◉</div><h3>CCTV & Surveillance</h3><p>Security camera and surveillance solutions for homes and workplaces.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">▥</div><h3>EPABX & Video Door Phones</h3><p>Communication and entry-management solutions for business and residential spaces.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">◌</div><h3>Data Recovery & Backup</h3><p>Guidance and support for data backup, recovery and storage concerns.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">▧</div><h3>Software & Tally Solutions</h3><p>Software assistance and Tally solutions for day-to-day business operations.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">⛨</div><h3>Antivirus & Microsoft</h3><p>Software, security and productivity solutions for your systems.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">↗</div><h3>Hardware Upgrades & Exchange</h3><p>Upgrade and exchange options to help keep your systems current.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">⌘</div><h3>Mac Support & Services</h3><p>Technical assistance for Apple Mac systems and related requirements.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">▦</div><h3>Bulk Desktop Supply</h3><p>Desktop supply solutions for offices, institutions and larger requirements.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+        <article class="service-card reveal"><div class="service-icon">☷</div><h3>IT Administration & Support</h3><p>Practical IT assistance to help maintain business systems and workflows.</p><a class="learn" href="#contact">Enquire now ↗</a></article>
+      </div>
+    </div></section>
+
+    <section class="products" id="products"><div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Explore our range</span><h2>Technology for <span class="gold">every setup.</span></h2><p class="section-intro">Explore product categories and speak with our team about the right solution for your needs. Product availability and specifications are confirmed on enquiry.</p></div>
+      <div class="product-grid">
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=700&q=80" alt="Desktop computer setup" onerror="this.src='https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=700&q=80'"></div><div class="product-info"><h3>Desktop Computers</h3><p>Computing setups for offices, workstations and everyday use.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Laptop computer"></div><div class="product-info"><h3>Laptops</h3><p>Portable computing options for work, study and business.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=700&q=80" alt="Office printer"></div><div class="product-info"><h3>Printers</h3><p>Printing solutions and accessories for home and office.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Computer keyboard and accessories"></div><div class="product-info"><h3>Computer Accessories</h3><p>Essential peripherals and accessories for your setup.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1530325957462-7e9c3c6f4d1b?auto=format&fit=crop&w=700&q=80" alt="External storage device"></div><div class="product-info"><h3>Storage Devices</h3><p>Storage options to support your files, data and workflows.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=80" alt="Networking equipment" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=80'"></div><div class="product-info"><h3>Networking Equipment</h3><p>Connectivity and network hardware for reliable infrastructure.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=80" alt="Computer components"></div><div class="product-info"><h3>Computer Components</h3><p>Components and upgrade options for custom requirements.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+        <article class="product-card reveal"><div class="product-image"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Electronic circuit board"></div><div class="product-info"><h3>IT Hardware</h3><p>Hardware solutions for business and personal technology needs.</p><button type="button" class="btn btn-primary product-inquire" data-product-inquire>Inquire Now ↗</button></div></article>
+      </div>
+    </div></section>
+
+    <div class="brand-marquee" aria-label="Brands"><span>BRANDS YOU TRUST <b>APPLE</b> DELL <b>HP</b> LENOVO <b>ASUS</b> ACER <b>CANON</b> EPSON <b>BROTHER</b> MICROSOFT <b>INTEL</b></span></div>
+    <section class="reviews-section" id="reviews"><div class="container"><div class="section-head center reveal"><span class="eyebrow">Customer feedback</span><h2>What customers say.</h2><p class="section-intro">Public directory rating shown with source attribution. Individual review text is not reproduced here.</p></div><div class="review-card reveal"><div class="review-stars">★★★★★</div><h3>4.7 / 5 · Justdial listing</h3><p>Public customer rating displayed on the Justdial business listing. Ratings and review counts may change; please check the source for the latest details.</p><strong>Source: Justdial</strong> · <a href="https://www.justdial.com/Mumbai/ABC-Computer-Electronics-Borivali-West/022PXX22-XX22-140220120000" target="_blank" rel="noopener" style="color:#a47719;font-weight:700">View listing ↗</a></div></div></section>
+    <section id="repair-process"><div class="container"><div class="section-head center reveal"><span class="eyebrow">Service process</span><h2>Free diagnosis to delivery.</h2><p class="section-intro">A clear repair journey, with approval before paid work begins.</p></div><div class="services-grid"><article class="service-card reveal"><h3>01 · Walk in or call</h3><p>Bring your desktop, laptop or printer to our office, or contact the team to discuss the issue.</p></article><article class="service-card reveal"><h3>02 · Initial diagnosis</h3><p>We assess the reported issue and explain the likely cause. Confirm whether any diagnostic charge applies before inspection.</p></article><article class="service-card reveal"><h3>03 · Estimate & approval</h3><p>Receive an approximate quotation and approve the proposed repair before chargeable work starts.</p></article><article class="service-card reveal"><h3>04 · Repair & testing</h3><p>Relevant checks may include storage health, RAM, temperature, performance and device functionality, followed by testing and pickup coordination.</p></article></div></div></section>
+
+    <section id="amc" class="amc-wrap"><div class="container">
+      <div class="amc-panel reveal">
+        <div><span class="eyebrow">Annual Maintenance Contract</span><h2>YOUR TECHNOLOGY.<br><span class="gold">OUR RESPONSIBILITY.</span></h2><p>Keep your systems supported with a maintenance plan designed to help you stay focused on what matters. AMC support can be discussed for eligible desktop and laptop systems, including scheduled preventive checks, operating-system and software health review, hardware condition checks, troubleshooting guidance and support planning. Coverage, response arrangements, visit frequency and exclusions are confirmed in the quotation before enrolment.</p>
+          <div class="amc-list"><span><i>✓</i> Reliable technical support</span><span><i>✓</i> Preventive maintenance</span><span><i>✓</i> System health checks</span><span><i>✓</i> Hardware troubleshooting</span><span><i>✓</i> Reduced downtime</span><span><i>✓</i> Professional IT assistance</span></div>
+          <a class="btn btn-primary" href="#contact">Get AMC Support ↗</a>
+        </div>
+        <div class="price-card"><small>AMC plans starting from</small><div class="price">₹1,299<em> / year</em></div><p>Ask us about coverage, eligibility and the plan that suits your systems.</p><a class="btn btn-outline" href="#contact">Request AMC Details →</a></div>
+      </div>
+    </div></section>
+
+    <section id="why"><div class="container why-grid">
+      <div class="why-image reveal"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="Technology professionals collaborating"><div class="experience-chip"><strong>Since 1991</strong><span>Trust built over decades</span></div></div>
+      <div class="reveal"><span class="eyebrow">The ABC difference</span><h2>IT support built around <span class="gold">your needs.</span></h2><p class="section-intro">Technology should make work easier, not more complicated. We bring hardware, software and support together to help customers make confident technology decisions.</p>
+        <div class="why-points">
+          <div class="why-point"><span class="check">✓</span><div><strong>Trusted Since 1991</strong><small>A long-standing presence in the IT solutions space.</small></div></div>
+          <div class="why-point"><span class="check">✓</span><div><strong>Experienced Support</strong><small>Practical guidance for everyday technology challenges.</small></div></div>
+          <div class="why-point"><span class="check">✓</span><div><strong>Complete Solutions</strong><small>Hardware, software, networking and maintenance.</small></div></div>
+          <div class="why-point"><span class="check">✓</span><div><strong>Business Focus</strong><small>Solutions for individual users and business environments.</small></div></div>
+          <div class="why-point"><span class="check">✓</span><div><strong>After-Sales Assistance</strong><small>Support beyond the initial purchase or installation.</small></div></div>
+          <div class="why-point"><span class="check">✓</span><div><strong>Hardware & Software</strong><small>One point of contact for diverse IT requirements.</small></div></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="about" id="about"><div class="container about-grid">
+      <div class="about-stamp reveal"><img class="brand-logo" src="abc-logo.jpeg" alt="ABC Computer & Electronics logo"><b>COMPUTER & ELECTRONICS</b><span>YOUR TRUSTED IT PARTNER · 1991</span></div>
+      <div class="about-copy reveal"><span class="eyebrow">A legacy of reliability</span><h2>THREE DECADES OF TRUST.<br><span class="gold">A FUTURE OF TECHNOLOGY.</span></h2><p>ABC Computer & Electronics is an established IT solutions provider based in Borivali West, Mumbai. Since 1991, the business has focused on helping customers with computer hardware, software, networking, maintenance and technical support.</p><p>From personal computing needs to business technology requirements, the aim is simple: provide practical solutions, dependable assistance and service customers can return to.</p><p class="about-note">Technology changes. The value of dependable support stays constant.</p></div>
+    </div></section>
+
+    <section id="contact"><div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">LET'S TALK TECHNOLOGY</span><h2>Let's get your IT requirements <span class="gold">sorted.</span></h2><p class="section-intro">From a single laptop to complete business IT requirements, connect with ABC Computer & Electronics.</p></div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-details">
+            <a class="contact-row" href="https://www.google.com/maps/search/?api=1&query=Unit+No+B13+Ganjawala+Apartment+Behind+PNB+Borivali+West+Mumbai+400092" target="_blank" rel="noopener"><span class="service-icon">⌖</span><div><strong>Visit our office</strong><small>Unit No. B13, Ganjawala Apartment, Behind PNB, Borivali West, Mumbai – 400092, India.</small><small style="display:block;margin-top:7px">Get directions ↗</small></div></a>
+            <a class="contact-row" href="mailto:admin@myabc.in?subject=Business%20Enquiry%20-%20ABC%20Computer%20%26%20Electronics"><span class="service-icon">✉</span><div><strong>Business enquiries</strong><small>For corporate IT requirements, bulk orders, AMC and technology solutions.</small><small style="display:block;margin-top:7px">admin@myabc.in</small></div></a>
+            <a class="contact-row" href="https://wa.me/919082919963?text=Hello%20ABC%20Computer%20%26%20Electronics%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener"><span class="service-icon">◎</span><div><strong>WhatsApp enquiries</strong><small>Ask for product guidance, quotations, repair support and service assistance.</small><small style="display:block;margin-top:7px">+91 90829 19963</small></div></a>
+            <a class="contact-row" href="tel:+919082919963"><span class="service-icon">☎</span><div><strong>Speak with our team</strong><small>Call us for quick assistance and enquiries.</small><small style="display:block;margin-top:7px">+91 90829 19963</small></div></a>
+          </div>
+          <div class="map-frame"><iframe title="Map showing ABC Computer and Electronics in Borivali West, Mumbai" loading="lazy" src="https://www.google.com/maps?q=Ganjawala+Apartment,+Borivali+West,+Mumbai,+Maharashtra+400092&output=embed"></iframe></div>
+        </div>
+        <form class="contact-form reveal" id="enquiryForm">
+          <span class="eyebrow">SEND AN ENQUIRY</span><h3 style="font:600 1.65rem Outfit;margin:13px 0 12px">How can we help?</h3><p style="color:var(--muted);font-size:.84rem;margin-bottom:22px">Share a few details and choose how you'd like to connect with us.</p>
+          <div class="form-grid">
+            <div class="field"><label for="name">Full name *</label><input id="name" name="name" required placeholder="Your name"></div>
+            <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" required inputmode="tel" pattern="[0-9+() -]{8,}" placeholder="Your contact number"></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="service">Requirement *</label><select id="service" name="service" required><option value="">Select a requirement</option><option>Desktop Computers</option><option>Laptops</option><option>Printers</option><option>Computer Accessories</option><option>Repair & Technical Support</option><option>AMC Plans</option><option>Networking & Infrastructure</option><option>CCTV / Security</option><option>Software / Tally</option><option>Bulk Desktop Supply</option><option>Other enquiry</option></select></div>
+            <div class="field full"><label for="message">Tell us more</label><textarea id="message" name="message" placeholder="Briefly describe your requirement..."></textarea></div>
+            <div class="field full"><button class="btn btn-primary" type="submit">Continue via Email <span>↗</span></button></div>
+          </div>
+          <p class="form-note">Your email application will open with your enquiry addressed to admin@myabc.in. Nothing is sent until you press Send in your email application.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a class="brand" href="#home"><img class="brand-logo" src="abc-logo.jpeg" alt="ABC Computer & Electronics logo"><span><span class="brand-name">ABC COMPUTER</span><span class="brand-tag">& ELECTRONICS · SINCE 1991</span></span></a><p>Your trusted IT partner since 1991. Complete technology solutions for businesses and individuals in Mumbai.</p><div class="socials"><a href="#contact" aria-label="Instagram">◎</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LinkedIn">in</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#products">Products</a><a href="#amc">AMC Plans</a></div>
+      <div class="footer-col"><h4>Our Services</h4><a href="#services">Computer Repair</a><a href="#services">Networking</a><a href="#services">CCTV & Security</a><a href="#services">Software Solutions</a><a href="#services">IT Support</a></div>
+      <div class="footer-col"><h4>Find Us</h4><p>Unit No. B13, Ganjawala Apartment, Behind PNB, Borivali West, Mumbai – 400092, India.</p><a href="#contact">Get in touch ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ABC Computer & Electronics. All rights reserved.</span><span>Your Trusted IT Partner Since 1991.</span></div>
+  </div></footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <div class="inquiry-modal" id="productInquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+    <div class="inquiry-dialog">
+      <button class="inquiry-close" id="closeInquiryModal" type="button" aria-label="Close">×</button>
+      <span class="eyebrow" style="color:#a77a1b">PRODUCT ENQUIRY</span>
+      <h3 id="inquiryTitle">How would you like to enquire?</h3>
+      <p>Choose your preferred way to contact ABC Computer & Electronics about <span class="inquiry-product" id="inquiryProductName">this product</span>.</p>
+      <a class="inquiry-option" id="inquiryCall" href="tel:+919082919963"><span>☎</span> Call Us</a>
+      <a class="inquiry-option" id="inquiryWhatsApp" href="#" target="_blank" rel="noopener"><span>◉</span> WhatsApp Now</a>
+      <a class="inquiry-option" id="inquiryEmail" href="#"><span>✉</span> Email Us</a>
+    </div>
+  </div>
+
+
+
+  <div class="quick-contact" aria-label="Contact ABC"><strong>Chat with us</strong><a href="tel:9082919963">Call Us</a><a class="whatsapp" href="https://wa.me/919082919963?text=Hello%20ABC%20Computer%20%26%20Electronics" target="_blank" rel="noopener">WhatsApp Now</a><a href="mailto:admin@myabc.in">Email Us</a></div>
+  <button class="chat-launch" id="chatLaunch" type="button">Chat with Us</button>
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="ABC help chat"><div class="chat-head">ABC Computer & Electronics · Help</div><div class="chat-body"><p>What do you need help with?</p><button type="button" data-chat="My computer is running slowly">My computer is running slowly</button><button type="button" data-chat="My laptop is not starting">My laptop is not starting</button><button type="button" data-chat="My printer is not printing">My printer is not printing</button><button type="button" data-chat="I need product or quotation guidance">Product / quotation guidance</button><p id="chatReply" aria-live="polite" style="margin-top:12px"></p></div><div class="chat-foot"><a href="tel:9082919963">Call team</a><a href="https://wa.me/919082919963" target="_blank" rel="noopener">WhatsApp</a></div></div>
+  <script>
+
+    // Product enquiry modal: call, WhatsApp or email for the selected product.
+    const inquiryModal=document.getElementById('productInquiryModal');
+    const inquiryProductName=document.getElementById('inquiryProductName');
+    const inquiryWhatsApp=document.getElementById('inquiryWhatsApp');
+    const inquiryEmail=document.getElementById('inquiryEmail');
+    function closeProductInquiry(){inquiryModal.classList.remove('open');document.body.style.overflow='';}
+    document.querySelectorAll('[data-product-inquire]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const card=button.closest('.product-card');
+        const product=card?.querySelector('h3')?.textContent?.trim()||'product enquiry';
+        inquiryProductName.textContent=product;
+        const message=`Hello ABC Computer & Electronics, I would like to enquire about ${product}. Please share details and a quotation.`;
+        inquiryWhatsApp.href='https://wa.me/919082919963?text='+encodeURIComponent(message);
+        inquiryEmail.href='mailto:admin@myabc.in?subject='+encodeURIComponent('Enquiry - '+product)+'&body='+encodeURIComponent(message);
+        inquiryModal.classList.add('open');document.body.style.overflow='hidden';
+      });
+    });
+    document.getElementById('closeInquiryModal').addEventListener('click',closeProductInquiry);
+    inquiryModal.addEventListener('click',e=>{if(e.target===inquiryModal)closeProductInquiry();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProductInquiry();});
+
+    // Contact form opens a pre-filled email; visitor must press Send in their email app.
+    const contactForm=document.getElementById('enquiryForm');
+    if(contactForm){
+      contactForm.addEventListener('submit',e=>{
+        e.preventDefault();
+        if(!contactForm.reportValidity())return;
+        const data=new FormData(contactForm);
+        const subject='Website enquiry - ABC Computer & Electronics';
+        const body=[
+          'Name: '+data.get('name'),
+          'Phone: '+data.get('phone'),
+          'Email: '+(data.get('email')||'Not provided'),
+          'Requirement: '+data.get('service'),
+          'Message: '+(data.get('message')||'Not provided')
+        ].join('\\n');
+        document.getElementById('formStatus').textContent='Opening your email application...';
+        window.location.href='mailto:admin@myabc.in?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      });
+    }
+
+    // Simple local triage assistant with human escalation; not an AI/web-connected bot.
+    const chatPanel=document.getElementById('chatPanel');
+    document.getElementById('chatLaunch').addEventListener('click',()=>chatPanel.classList.toggle('open'));
+    document.querySelectorAll('[data-chat]').forEach(btn=>btn.addEventListener('click',()=>{
+      const issue=btn.dataset.chat;
+      const reply=document.getElementById('chatReply');
+      const tips={
+        'My computer is running slowly':'Try restarting once, close unused apps, and check whether storage is nearly full. Avoid deleting system files. If it remains slow, contact ABC for a diagnosis.',
+        'My laptop is not starting':'Check the charger and wall socket, disconnect accessories, then hold the power button for 10 seconds and try once. If there are unusual sounds, heat or a burning smell, stop and contact support.',
+        'My printer is not printing':'Check power, paper, ink/toner and the printer queue. Confirm the printer is selected and connected. If the error remains, contact ABC.',
+        'I need product or quotation guidance':'Tell our team the product category and your requirements. We can help discuss suitable options and a quotation.'
+      };
+      reply.textContent=tips[issue]||'Please contact our team for help.';
+    }));
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    // Navbar and back-to-top state
+    const navbar = document.getElementById('navbar');
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 25);
+      backTop.classList.toggle('show', window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Lightweight reveal-on-scroll animation
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Current copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Frontend-only enquiry validation. Replace this handler with a real backend/API integration.
+    document.getElementById('enquiryForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      document.getElementById('formStatus').textContent =
+        'Your details are valid. To receive enquiries, connect this form to the company’s verified email or backend service.';
+    });
+  </script>
+</body>
+</html>
